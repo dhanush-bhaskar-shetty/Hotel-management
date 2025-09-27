@@ -1,0 +1,6 @@
+rooms 1200 10 0
+pasta 120 20 0
+burger 100 15 0
+noodles 200 25 0
+shake 50 30 0
+chicken 250 20 0

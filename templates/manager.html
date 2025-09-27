@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manager Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2 class="mb-4">Manager Portal</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-info">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h4>Current Inventory</h4>
+    <table class="table table-bordered mt-2">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Available</th>
+                <th>Sold</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for line in inventory %}
+                {% set parts = line.split() %}
+                <tr>
+                    <td>{{ parts[0] }}</td>
+                    <td>{{ parts[1].split(':')[1] }}</td>
+                    <td>{{ parts[2].split(':')[1] }}</td>
+                    <td>{{ parts[3].split(':')[1] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h4 class="mt-3">Total Revenue: {{ total_revenue }}</h4>
+
+    <form method="POST">
+        <button type="submit" name="reset" class="btn btn-danger mt-3">Reset Day</button>
+    </form>
+
+    <a href="{{ url_for('logout') }}" class="btn btn-secondary mt-3">Logout</a>
+</div>
+</body>
+</html>
